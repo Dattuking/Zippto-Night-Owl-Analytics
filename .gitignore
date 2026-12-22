@@ -26,3 +26,5 @@ data/processed/
 # Operating system files
 .DS_Store
 Thumbs.db
+outputs/setup.lock
+outputs/.setup_complete

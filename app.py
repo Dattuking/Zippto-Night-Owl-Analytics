@@ -32,16 +32,23 @@ def load_data():
         )
 
 
-required_outputs = [
-    "zippto.db",
-    "business_answers.csv",
-    "experiment_results.csv",
-    "experiment_summary.json",
-    "data_quality_audit.csv",
-    "customer_behavior.csv",
-    "night_demand_forecast.csv",
-    "forecast_summary.json"
-]
+@st.cache_resource(show_spinner=False)
+def initialize_project():
+
+    from setup_project import setup_project
+
+    setup_project()
+
+    return True
+
+
+with st.spinner(
+    "Preparing Zippto analytics data. Please wait..."
+):
+
+    initialize_project()
+
+orders = load_data()
 
 if not all(
     (OUTPUTS / filename).exists()

@@ -6,3 +6,4 @@ streamlit>=1.40,<2
 openai>=1.50,<3
 reportlab>=4,<5
 pytest>=8,<10
+filelock>=3.13,<4
