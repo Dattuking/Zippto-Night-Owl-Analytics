@@ -1,0 +1,8 @@
+{
+    "ai_candidate": "Exact-row deduplication",
+    "candidate_result": 319394,
+    "validated_result": 316981,
+    "overcount": 2413,
+    "reason": "Exact-row deduplication misses duplicate order IDs with different timestamp representations or city spellings.",
+    "correct_approach": "Normalize timestamps and cities, validate duplicate consistency, then deduplicate by order_id."
+}

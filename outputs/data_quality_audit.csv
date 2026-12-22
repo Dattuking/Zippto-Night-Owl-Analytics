@@ -1,0 +1,9 @@
+issue,before,affected,after,fix
+UTC timestamps,340249,102224,0,Converted UTC timestamps to IST
+Timezone changes night/day classification,340249,17710,0,Classified orders using converted IST timestamps
+Inconsistent city names,340249,102359,0,Standardized city aliases
+Duplicate order IDs,340249,3702,336547,Retained one normalized event per order ID
+Test orders,336547,900,335647,Excluded test transactions
+Refund events,335647,10005,325642,Linked negative refund events to parent orders
+Non-delivered orders,325642,8661,316981,Excluded cancelled orders
+Missing promo codes,316981,259991,0,Replaced with empty string

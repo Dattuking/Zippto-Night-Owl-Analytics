@@ -1,0 +1,8 @@
+{
+    "best_model": "Seasonal Naive",
+    "weekday_average_mae": 23.40476190476191,
+    "seasonal_naive_mae": 19.357142857142858,
+    "forecast_days": 28,
+    "forecast_total_orders": 14152.0,
+    "average_daily_forecast": 505.42857142857144
+}

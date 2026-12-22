@@ -1,0 +1,12 @@
+{
+    "total_assigned_users": 42000,
+    "free_delivery_users": 21098,
+    "control_users": 20902,
+    "srm_p_value": 0.33887923920748797,
+    "city_balance_p_value": 0.4924894781041237,
+    "frequency_lift_pct": 14.854997818945147,
+    "lift_ci_lower": 10.088280518827641,
+    "lift_ci_upper": 19.8281094210915,
+    "weekly_effect_slope": -0.003374659660388613,
+    "novelty_p_value": 5.47793846122572e-14
+}
