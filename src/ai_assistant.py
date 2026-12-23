@@ -138,11 +138,19 @@ def ask_data(question, orders, api_key=None):
                 "OpenAI-powered analysis"
             )
 
-        except Exception:
+        except Exception as e:
 
-            mode = (
-                "Local fallback: API unavailable"
+            print(
+                "OpenAI API error:",
+                type(e).__name__,
+                "Status:",
+                getattr(e, "status_code", None),
+                "Code:",
+                getattr(e, "code", None),
+                flush=True
             )
+
+            mode = "Local fallback: API unavailable"
 
     else:
 
