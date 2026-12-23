@@ -19,6 +19,16 @@ st.set_page_config(
 # Load database
 # -----------------------------------
 
+@st.cache_resource(show_spinner=False)
+def initialize_project():
+
+    from setup_project import setup_project
+
+    setup_project()
+
+    return True
+
+
 @st.cache_data
 def load_data():
 
@@ -32,14 +42,25 @@ def load_data():
         )
 
 
-@st.cache_resource(show_spinner=False)
-def initialize_project():
+with st.spinner(
+    "Preparing Zippto analytics data. Please wait..."
+):
 
-    from setup_project import setup_project
+    initialize_project()
 
-    setup_project()
 
-    return True
+orders = load_data()
+@st.cache_data
+def load_data():
+
+    with sqlite3.connect(
+        OUTPUTS / "zippto.db"
+    ) as connection:
+
+        return pd.read_sql_query(
+            "SELECT * FROM orders",
+            connection
+        )
 
 
 with st.spinner(
@@ -48,23 +69,12 @@ with st.spinner(
 
     initialize_project()
 
-orders = load_data()
-
-if not all(
-    (OUTPUTS / filename).exists()
-    for filename in required_outputs
-):
-
-    from setup_project import setup_project
-
-    with st.spinner(
-        "Preparing Zippto analytics data. "
-        "Please wait..."
-    ):
-
-        setup_project()
 
 orders = load_data()
+
+# -----------------------------------
+# Sidebar navigation
+# -----------------------------------
 
 # -----------------------------------
 # Sidebar navigation
